@@ -1,11 +1,16 @@
 import React from 'react'
 import MyImage from '../../assets/user.jpg'
+import { resolveAssetUrl } from '../../api/client.js'
+import { usePortfolio } from '../../context/PortfolioContext.jsx'
+import Certifications from '../Certifications/Certifications.jsx'
+import Education from '../Education/Education.jsx'
+import Experience from '../Experience/Experience.jsx'
 import Footer from '../Footer/Footer.jsx'
 import Project from '../Projects/Project.jsx'
 import Reveal from '../Reveal.jsx'
 import Skills from '../Skils/Skills.jsx'
 
-const socialLinks = [
+const defaultSocialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/erukala-srihari-675a42285/', icon: 'bi-linkedin' },
   { label: 'GitHub', href: 'https://github.com/SrihariWebDeveloper', icon: 'bi-github' },
   { label: 'Instagram', href: 'https://www.instagram.com/sri.haryyy_07', icon: 'bi-instagram' },
@@ -13,73 +18,82 @@ const socialLinks = [
 ]
 
 const Home = () => {
+  const { data } = usePortfolio()
+  const profile = data?.profile
+  const socialLinks = data?.socialLinks?.length ? data.socialLinks : defaultSocialLinks
+  const avatarSrc = resolveAssetUrl(profile?.avatarUrl, MyImage)
+
   return (
     <>
-      <section className="relative overflow-hidden bg-white">
-        <div className="absolute left-0 top-0 h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
-        <div className="absolute right-10 top-10 hidden h-24 w-24 bg-[radial-gradient(#bfd6ff_1px,transparent_1px)] [background-size:10px_10px] md:block" />
-        <div className="absolute bottom-12 right-20 hidden h-20 w-20 bg-[radial-gradient(#bfd6ff_1px,transparent_1px)] [background-size:10px_10px] md:block" />
-
-        <div className="relative mx-auto flex max-w-6xl flex-col-reverse items-center gap-10 px-6 py-10 md:grid md:grid-cols-[1.05fr_0.95fr] md:px-10 lg:px-14">
-          <Reveal direction="right" className="w-full">
-            <p className="text-sm font-medium text-slate-600">Hello 👋, I'm</p>
-            <h1 className="mt-1 text-5xl font-extrabold leading-none tracking-normal text-slate-950 sm:text-6xl">
-               Erukala <span className="text-blue-600">Srihari</span>
+      <section className="bg-[#FAF6F0] px-5 pb-10 pt-14">
+        <div className="mx-auto flex max-w-4xl flex-col-reverse items-center gap-10 md:grid md:grid-cols-[1.2fr_0.8fr] md:items-center">
+          <Reveal direction="right" className="w-full text-center md:text-left">
+            <p className="text-sm text-[#78716C]">{profile?.greeting || "Hello 👋, I'm"}</p>
+            <h1 className="font-editorial mt-2 text-4xl font-normal leading-tight tracking-tight text-[#1C1917] sm:text-5xl md:text-6xl">
+              {profile?.firstName || 'Erukala'} {profile?.lastName || 'Srihari'}
             </h1>
-            <p className="mt-3 text-lg font-semibold text-slate-700">
-              Computer Science & Engineering <span className="text-blue-600">(AI/ML)</span> Student
+            <p className="mt-3 text-base font-medium text-[#292524]">
+              {profile?.headline || 'Final-Semester B.Tech CSE (AI/ML) Student'}
             </p>
-            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
-              Building scalable web applications with the MERN Stack while exploring AI, cloud technologies, and modern software engineering to create meaningful digital experiences.
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#57534E]">
+              {profile?.bio ||
+                'Final-semester B.Tech student in Computer Science and Engineering (AI-ML) with hands-on full-stack development experience through internships and freelance client work. Skilled in React.js, TypeScript, Node.js, Express.js, Python, and database integration, with production deployment experience on Linux VPS using Nginx, PM2, and GitHub Actions CI/CD.'}
             </p>
-            <p className="mt-4 text-sm font-semibold text-slate-700">
-              <span className="text-blue-600">Full-Stack Developer</span> | React.js Developer | AI Enthusiast
+            <p className="mt-4 text-xs font-medium tracking-wide text-[#78716C]">
+              {profile?.rolesLine || 'Full-Stack Developer | React.js & TypeScript | Node.js & Python | DevOps & CI/CD'}
             </p>
-            <p className="mt-3 flex items-center gap-2 text-sm text-slate-600">
-              <i className="bi bi-geo-alt-fill text-blue-600" />
-              JNTUH (UCEW), Wanaparthy College of Engineering
+            <p className="mt-3 flex items-center justify-center gap-2 text-sm text-[#78716C] md:justify-start">
+              <i className="bi bi-geo-alt-fill text-[#1C1917]" />
+              {profile?.location || 'JNTUH (UCEW), Wanaparthy'}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
               {socialLinks.map((item) => (
                 <a
-                  key={item.label}
+                  key={item._id || item.label}
                   href={item.href}
                   aria-label={item.label}
                   target="_blank"
                   rel="noreferrer"
-                  className="grid h-9 w-9 place-items-center rounded-md border border-slate-200 bg-white text-[17px] text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-600"
+                  className="grid h-9 w-9 place-items-center border border-[#E7E0D6] bg-[#EFECE6] text-base text-[#292524] transition hover:bg-[#E5DFD5]"
                 >
                   <i className={`bi ${item.icon}`} />
                 </a>
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+              <a
+                href="#projects"
+                className="bg-[#1C1917] px-5 py-2.5 text-sm font-medium text-[#FAF6F0] transition hover:bg-[#292524]"
+              >
                 View My Work <i className="bi bi-arrow-right-short ml-1" />
               </a>
-              <a href="https://drive.google.com/file/d/1STsPey4FAPczSzENGTFaTiM6U8WJUs7x/view?usp=drive_link" className="rounded-md border border-blue-300 bg-white px-6 py-3 text-sm font-semibold text-blue-600 transition hover:border-blue-500 hover:bg-blue-50">
+              <a
+                href={profile?.resumeUrl || 'https://drive.google.com/file/d/1STsPey4FAPczSzENGTFaTiM6U8WJUs7x/view?usp=drive_link'}
+                target="_blank"
+                rel="noreferrer"
+                className="border border-[#D6CFC4] bg-[#EFECE6] px-5 py-2.5 text-sm font-medium text-[#1C1917] transition hover:bg-[#E5DFD5]"
+              >
                 Download Resume <i className="bi bi-download ml-1" />
               </a>
             </div>
           </Reveal>
 
-          <Reveal direction="left" delay={150} className="relative flex w-full justify-center md:justify-end">
-            <div className="avatar-ring absolute top-1/2 h-80 w-80 -translate-y-1/2 rounded-full border border-blue-200" />
-            <div className="avatar-ring avatar-ring-delay absolute top-1/2 h-96 w-96 -translate-y-1/2 rounded-full border border-blue-100" />
-            <span className="absolute left-10 top-1/2 hidden h-3 w-3 rounded-full bg-blue-600 md:block" />
-            <span className="absolute right-0 top-1/2 hidden h-2 w-2 rounded-full bg-blue-600 md:block" />
+          <Reveal direction="left" delay={150} className="flex w-full justify-center md:justify-end">
             <img
-              src={MyImage}
-              alt="Srihari Erukala"
-              className="avatar-float relative h-72 w-72 rounded-full border-[10px] border-white object-cover shadow-[0_18px_45px_rgba(37,99,235,0.22)] ring-2 ring-blue-200 sm:h-80 sm:w-80"
+              src={avatarSrc}
+              alt={`${profile?.firstName || 'Srihari'} ${profile?.lastName || 'Erukala'}`}
+              className="h-56 w-56 rounded-full border-4 border-[#EFECE6] object-cover shadow-sm sm:h-64 sm:w-64"
             />
           </Reveal>
         </div>
       </section>
 
+      <Experience />
       <Skills />
+      <Certifications />
+      <Education />
       <Project />
       <Footer />
     </>

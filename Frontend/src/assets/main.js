@@ -31,30 +31,102 @@ export const skills = [
 export const education =[
   {
     "image": jntuLogo,
-    "class": "BE/B-Tech",
-    "name": "JNTUH (UCEW) Engineering",
-    "year": "(2023-2027)"
+    "class": "Bachelor of Technology (B.Tech) – Computer Science & Engineering (AI/ML)",
+    "name": "JNTUH (UCEW) Wanaparthy",
+    "year": "2023 – 2027",
+    "description": "Focused on full-stack web development, data structures, algorithms, cloud deployment, and AI/ML engineering."
   },
   {
     "image":tswreisLogo, 
-    "class":"Intermediate", 
-    "name":"TSWREIS COE BOYS KARIMNAGAR", 
-    "year":"(2021-2023)"
+    "class":"Intermediate (MPC)", 
+    "name":"TSWREIS COE Boys, Karimnagar", 
+    "year":"2021 – 2023",
+    "description": "Completed higher secondary education with a strong foundation in mathematics, physics, and computer science."
   },
   {
     "image":tswreisLogo, 
-    "class":"5th to 10th", 
-    "name":"TSWREIS COE BOYS KARIMNAGAR", 
-    "year":"(2015-2021)"
+    "class":"Secondary School (5th – 10th)", 
+    "name":"TSWREIS COE Boys, Karimnagar", 
+    "year":"2015 – 2021",
+    "description": ""
   }
 ]
 
+export const experience = [
+  {
+    company: "Self-Employed",
+    role: "Freelance Full Stack Developer",
+    employmentType: "Freelance",
+    startDate: "Oct 2026",
+    endDate: "Nov 2026",
+    location: "Remote",
+    description:
+      "Developed a client application using React, TypeScript, Tailwind CSS, Node.js, Express.js, and MongoDB. Deployed to a Hostinger VPS with push-triggered GitHub Actions CI/CD, SSH, Nginx, and PM2. Integrated Razorpay in test mode and configured production integrations for transactional email, media storage, and Google sign-in.",
+    technologies: ["React.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "GitHub Actions", "Nginx", "PM2", "Razorpay"],
+  },
+  {
+    company: "Dettroin",
+    role: "Full Stack Engineer Intern",
+    employmentType: "Internship",
+    startDate: "Aug 2026",
+    endDate: "Oct 2026",
+    location: "Remote",
+    description:
+      "Contributed to a school ERP system by developing frontend components and interfaces using React.js and TypeScript. Collaborated with a backend team using Django and PostgreSQL on API integration, debugging, and feature development using Git/GitHub workflows.",
+    technologies: ["React.js", "TypeScript", "Django", "PostgreSQL", "Git", "GitHub"],
+  },
+  {
+    company: "Code Craft Infotech",
+    role: "Full-Stack Developer Intern",
+    employmentType: "Internship",
+    startDate: "Aug 2025",
+    endDate: "Aug 2025",
+    location: "Remote",
+    description:
+      "Developed and deployed a full-stack e-commerce application using React.js, Node.js, Express.js, and MongoDB. Implemented email verification, OTP-based password reset, REST APIs, and responsive interfaces.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+  },
+];
+
+export const openSourceContributions = [
+  {
+    project: "MERN Stack Project",
+    role: "Open Source Contributor",
+    highlights: [
+      "Improved authentication user experience by handling invalid login credential scenarios.",
+      "Integrated React Toastify to display real-time toast notifications for login errors.",
+      "Enhanced application usability by providing clear and immediate feedback to users.",
+      "Contributed through GitHub by identifying issues, implementing fixes, and following best practices.",
+    ],
+  },
+];
+
 export const projects = [
+  {
+    image: "",
+    title: "CricketVault – Production Full-Stack Application",
+    description:
+      "Deployed the client application on a Hostinger VPS with push-triggered GitHub Actions CI/CD, SSH, Linux, Nginx, and PM2. Integrated Razorpay webhooks, Brevo transactional email, Cloudinary media storage, Google sign-in, environment-based secrets, and health checks.",
+    tools: [
+      "React.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Nginx",
+      "PM2",
+      "GitHub Actions",
+      "Cloudinary",
+      "Razorpay"
+    ],
+    website: "",
+    github: ""
+  },
   {
     image: one,
     title: "AnalytIQ - AI Powered Data Analysis Platform",
     description:
-      "Developed as part of Google's AI Intensive Program on Kaggle, AnalytIQ is an AI-powered data intelligence platform that enables users to upload datasets, visualize insights, and interact with AI for data analysis. It leverages Google Gemini and the Agent Development Kit (ADK) to generate intelligent summaries and actionable insights through a modern full-stack architecture.",
+      "Built a React.js interface for interactive data exploration and conversational analysis, integrating Google AI/Gemini capabilities to generate analytical insights and summaries through a modern full-stack architecture.",
     tools: [
       "React.js",
       "Node.js",
@@ -66,6 +138,22 @@ export const projects = [
     ],
     website: "https://data-insights-agent-2.onrender.com", 
     github: "https://github.com/SrihariWebDeveloper/data-insights-agent"
+  },
+  {
+    image: "",
+    title: "CI/CD Deployment for React Application",
+    description:
+      "Created a Jenkins CI pipeline triggered by GitHub Webhooks, integrated SonarQube code quality checks, and configured containerized deployment on AWS EC2 with Docker.",
+    tools: [
+      "React.js",
+      "Jenkins",
+      "GitHub Webhooks",
+      "SonarQube",
+      "Docker",
+      "AWS EC2"
+    ],
+    website: "",
+    github: ""
   },
   {
   image: two,

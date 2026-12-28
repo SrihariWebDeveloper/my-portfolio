@@ -1,33 +1,41 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { usePortfolio } from '../../context/PortfolioContext.jsx'
 import Reveal from '../Reveal.jsx'
 
 const Footer = () => {
+  const { data } = usePortfolio()
+  const profile = data?.profile
+
   return (
-    <section id="connect" className="bg-[#f8fbff] px-5 py-10">
-      <Reveal className="mx-auto max-w-6xl overflow-hidden rounded-lg border border-blue-100 bg-white shadow-sm">
-        <div className="grid gap-6 p-6 md:grid-cols-[1.2fr_0.8fr] md:p-8">
+    <section id="connect" className="bg-[#FAF6F0] px-4 py-12 sm:px-6">
+      <Reveal className="mx-auto max-w-4xl border border-[#E7E0D6] bg-[#EFECE6] p-6 sm:p-8">
+        <div className="grid gap-6 md:grid-cols-[1.25fr_0.75fr] md:items-center">
           <div>
-            <p className="text-sm font-bold text-blue-600">Let&apos;s Connect</p>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-950">Have an idea or opportunity?</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
-              I&apos;m open to internships, freelance projects, collaborations, and full stack web development work.
-              Send me a message and I&apos;ll get back to you.
+            <p className="text-xs font-medium uppercase tracking-wider text-[#78716C]">
+              {profile?.footerSubtitle || "Let's Connect"}
+            </p>
+            <h2 className="font-editorial mt-2 text-3xl font-normal text-[#1C1917]">
+              {profile?.footerTitle || 'Have an idea or opportunity?'}
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#57534E]">
+              {profile?.footerDescription ||
+                "I'm open to internships, freelance projects, collaborations, and full stack web development work. Send me a message and I'll get back to you."}
             </p>
           </div>
 
-          <div className="flex flex-col justify-center gap-3 sm:flex-row md:flex-col">
+          <div className="flex flex-col gap-3">
             <Link
               to="/connect"
-              className="inline-flex items-center justify-center rounded-md bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700"
+              className="inline-flex items-center justify-center bg-[#1C1917] px-5 py-3 text-sm font-medium text-[#FAF6F0] transition hover:bg-[#292524]"
             >
               Open Connect Form <i className="bi bi-arrow-right-short ml-1 text-lg" />
             </Link>
             <a
-              href="mailto:sriharierukala@gmail.com"
-              className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-blue-300 hover:text-blue-600"
+              href={`mailto:${profile?.contactMailtoEmail || 'sriharidev07@gmail.com'}`}
+              className="inline-flex items-center justify-center border border-[#D6CFC4] bg-white px-5 py-3 text-sm font-medium text-[#1C1917] transition hover:bg-[#EFECE6]"
             >
-              Email Me <i className="bi bi-envelope-fill ml-2" />
+              Email Me <i className="bi bi-envelope-fill ml-2 text-xs" />
             </a>
           </div>
         </div>

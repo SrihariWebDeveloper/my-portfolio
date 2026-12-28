@@ -10,7 +10,7 @@ const links = [
 
 const NavBar = ({ theme, toggleTheme }) => {
   return (
-    <nav className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border border-slate-200 bg-white/95 px-3 py-2 shadow-[0_16px_45px_rgba(15,23,42,0.18)] backdrop-blur">
+    <nav className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#E7E0D6] bg-white/95 px-3 py-2 shadow-[0_12px_35px_rgba(28,25,23,0.12)] backdrop-blur">
       <div className="flex items-center gap-2">
         {links.map((link) => (
           <NavLink
@@ -20,7 +20,9 @@ const NavBar = ({ theme, toggleTheme }) => {
             title={link.label}
             className={({ isActive }) =>
               `grid h-10 w-10 place-items-center rounded-full text-lg transition ${
-                isActive && !link.to.includes('#') ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-blue-50 hover:text-blue-600'
+                isActive && !link.to.includes('#')
+                  ? 'nav-active bg-[#1C1917] text-[#FAF6F0]'
+                  : 'nav-link text-[#57534E] hover:bg-[#EFECE6] hover:text-[#1C1917]'
               }`
             }
           >
@@ -32,8 +34,8 @@ const NavBar = ({ theme, toggleTheme }) => {
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle black and white theme"
-          title={theme === 'dark' ? 'Switch to white theme' : 'Switch to black theme'}
-          className="grid h-10 w-10 place-items-center rounded-full text-lg text-slate-600 transition hover:bg-blue-50 hover:text-blue-600"
+          title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          className="nav-link grid h-10 w-10 place-items-center rounded-full text-lg text-[#57534E] transition hover:bg-[#EFECE6] hover:text-[#1C1917]"
         >
           <i className={`bi ${theme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`} />
         </button>

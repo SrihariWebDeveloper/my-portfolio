@@ -1,63 +1,106 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { projects } from '../../assets/main.js'
+import { resolveAssetUrl } from '../../api/client.js'
+import { projects as staticProjects } from '../../assets/main.js'
+import { usePortfolio } from '../../context/PortfolioContext.jsx'
 import Reveal from '../Reveal.jsx'
 
-const featuredTitles = ['AnalytIQ - AI Powered Data Analysis Platform',
-  'ShopWave - Full Stack E-Commerce Platform', 'Full Stack - Secure Authentication System', 'Learning Management System (LMS)']
+const featuredTitles = [
+  'CricketVault – Production Full-Stack Application',
+  'AnalytIQ - AI Powered Data Analysis Platform',
+  'CI/CD Deployment for React Application',
+  'ShopWave - Full Stack E-Commerce Platform',
+]
 
 const Project = () => {
-  const featuredProjects = featuredTitles
-    .map((title) => projects.find((project) => project.title === title))
+  const { data } = usePortfolio()
+  const fallbackFeatured = featuredTitles
+    .map((title) => staticProjects.find((project) => project.title === title))
     .filter(Boolean)
 
+  const featuredProjects = data?.featuredProjects?.length ? data.featuredProjects : fallbackFeatured
+
   return (
-    <section id="projects" className="bg-[#f8fbff] px-5 pb-8">
-      <div className="mx-auto max-w-6xl">
-        <Reveal className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="text-center sm:text-left">
-            <h2 className="text-2xl font-extrabold text-slate-950">My Projects</h2>
-            <p className="mt-2 text-sm text-slate-500">A quick look at some featured work</p>
+    <section id="projects" className="bg-[#FAF6F0] px-5 py-12">
+      <div className="mx-auto max-w-4xl">
+        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="font-editorial text-4xl font-normal tracking-tight text-[#1C1917]">
+              Projects
+            </h2>
+            <p className="mt-1 text-sm text-[#78716C]">A quick look at featured work</p>
           </div>
 
           <Link
             to="/projects"
-            className="inline-flex items-center rounded-md bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-blue-200 transition hover:bg-blue-700"
+            className="inline-flex items-center self-start bg-[#EFECE6] px-4 py-2 text-sm font-medium text-[#1C1917] transition hover:bg-[#E5DFD5] sm:self-auto"
           >
-            View All Projects <i className="bi bi-arrow-right-short ml-1 text-lg" />
+            View All Projects <i className="bi bi-arrow-up-right ml-1.5 text-xs" />
           </Link>
         </Reveal>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {featuredProjects.map((project, index) => (
-            <Reveal key={project.title} delay={index * 100}>
-              <article className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <img src={project.image} alt={project.title} className="h-32 w-full object-cover" />
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {featuredProjects.map((project, index) => {
+            const imgSrc = project.imageUrl || project.image ? resolveAssetUrl(project.imageUrl, project.image) : ''
+            return (
+              <Reveal key={project._id || project.title} delay={index * 80}>
+                <article className="flex h-full flex-col border border-[#E7E0D6] bg-white transition hover:border-[#D6CFC4]">
+                  {imgSrc ? (
+                    <img src={imgSrc} alt={project.title} className="h-44 w-full object-cover" />
+                  ) : (
+                    <div className="grid h-44 w-full place-items-center bg-[#EFECE6] text-[#57534E]">
+                      <i className="bi bi-code-slash text-3xl" />
+                    </div>
+                  )}
 
-              <div className="p-4">
-                <h3 className="text-sm font-extrabold text-slate-900">{project.title}</h3>
-                <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">{project.description}</p>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-editorial text-xl font-normal text-[#1C1917]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-[#57534E]">
+                      {project.description}
+                    </p>
 
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tools.slice(0, 3).map((tool) => (
-                    <span key={tool} className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600">
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {(project.tools || []).slice(0, 4).map((tool) => (
+                        <span
+                          key={tool}
+                          className="bg-[#EFECE6] px-2.5 py-1 text-xs text-[#292524]"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
 
-                <div className="mt-4 flex items-center justify-between text-xs font-bold">
-                  <a href={project.website || project.github || '#'} target="_blank" rel="noreferrer" className="text-blue-600 hover:text-blue-700">
-                    Live Demo <i className="bi bi-arrow-up-right ml-1" />
-                  </a>
-                  <a href={project.github || project.webiste || '#'} target="_blank" rel="noreferrer" className="text-blue-600 hover:text-blue-700">
-                    GitHub <i className="bi bi-arrow-up-right ml-1" />
-                  </a>
-                </div>
-              </div>
-            </article>
-            </Reveal>
-          ))}
+                    <div className="mt-auto flex items-center gap-4 pt-5 text-xs font-medium">
+                      {project.website ? (
+                        <a
+                          href={project.website}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center text-[#1C1917] underline decoration-[#D6CFC4] underline-offset-4 hover:decoration-[#1C1917]"
+                        >
+                          Live Demo <i className="bi bi-arrow-up-right ml-1" />
+                        </a>
+                      ) : (
+                        <span className="text-[#78716C]">Production App</span>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center text-[#1C1917] underline decoration-[#D6CFC4] underline-offset-4 hover:decoration-[#1C1917]"
+                        >
+                          GitHub <i className="bi bi-arrow-up-right ml-1" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,1 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
 @import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", sans-serif;
+    background-color: #FAF6F0;
+    color: #1C1917;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    background-color: #FAF6F0;
+    color: #1C1917;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.theme-dark,
+.theme-dark .bg-\[\#FAF6F0\],
+.theme-dark .bg-\[\#f8fbff\] {
+  background-color: #121110 !important;
+}
+.theme-dark .bg-white,
+.theme-dark .bg-white\/95 {
+  background-color: #1B1917f5 !important;
+}
+.theme-dark .bg-\[\#EFECE6\],
+.theme-dark .bg-\[\#F3EFE8\],
+.theme-dark .bg-slate-50,
+.theme-dark .bg-slate-100 {
+  background-color: #24211E !important;
+}
+.theme-dark .text-\[\#1C1917\],
+.theme-dark .text-\[\#292524\],
+.theme-dark .text-slate-950,
+.theme-dark .text-slate-900,
+.theme-dark .text-slate-800,
+.theme-dark .text-slate-700 {
+  color: #F5F2EB !important;
+}
+.theme-dark .text-\[\#78716C\],
+.theme-dark .text-\[\#57534E\],
+.theme-dark .text-slate-600,
+.theme-dark .text-slate-500,
+.theme-dark .text-slate-400 {
+  color: #A8A29E !important;
+}
+.theme-dark .border-\[\#E7E0D6\],
+.theme-dark .border-slate-100,
+.theme-dark .border-slate-200,
+.theme-dark .border-blue-100 {
+  border-color: #332F2B !important;
+}
+.theme-dark input,
+.theme-dark textarea {
+  color: #F5F2EB;
+  background-color: #121110;
+}
+.theme-dark input::placeholder,
+.theme-dark textarea::placeholder {
+  color: #78716C;
+}
+
+@keyframes avatar-float {
+  0%,
+  to {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes avatar-ring {
+  0%,
+  to {
+    opacity: 0.7;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateY(-50%) scale(1.05);
+  }
+}
+
+.avatar-float {
+  animation: 4s ease-in-out infinite avatar-float;
+}
+.avatar-ring {
+  animation: 3.5s ease-in-out infinite avatar-ring;
+}
+.avatar-ring-delay {
+  animation-delay: 0.7s;
+}
+
+/* Warm Editorial Theme for Admin CMS Sections */
+.theme-dark .nav-link:hover {
+  background-color: #2C2824 !important;
+  color: #FFFFFF !important;
+}
+.theme-dark .nav-active {
+  background-color: #F5F2EB !important;
+  color: #1C1917 !important;
+}
+.theme-dark .dark-cell-0 {
+  background-color: #24211E !important;
+  border-color: #332F2B !important;
+}
+.theme-dark .dark-cell-1 {
+  background-color: #57534E !important;
+}
+.theme-dark .dark-cell-2 {
+  background-color: #78716C !important;
+}
+.theme-dark .dark-cell-3 {
+  background-color: #D6CFC4 !important;
+}
+.theme-dark .dark-cell-4 {
+  background-color: #FFFFFF !important;
+}
+
+.admin-editorial main h1,
+.admin-editorial main h2,
+.admin-editorial main h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  color: #1C1917 !important;
+}
+.admin-editorial main .bg-slate-900,
+.admin-editorial main .bg-slate-900\/80,
+.admin-editorial main .bg-slate-900\/90 {
+  background-color: #FFFFFF !important;
+}
+.admin-editorial main .bg-slate-950,
+.admin-editorial main .bg-slate-950\/60,
+.admin-editorial main .bg-slate-950\/70 {
+  background-color: #FAF6F0 !important;
+}
+.admin-editorial main .bg-slate-800,
+.admin-editorial main .bg-slate-800\/60 {
+  background-color: #EFECE6 !important;
+}
+.admin-editorial main .border-slate-800,
+.admin-editorial main .border-slate-700 {
+  border-color: #E7E0D6 !important;
+}
+.admin-editorial main .text-white,
+.admin-editorial main .text-slate-100,
+.admin-editorial main .text-slate-200 {
+  color: #1C1917 !important;
+}
+.admin-editorial main .text-slate-300,
+.admin-editorial main .text-slate-400,
+.admin-editorial main .text-slate-500 {
+  color: #57534E !important;
+}
+.admin-editorial main .text-blue-400,
+.admin-editorial main .text-blue-300 {
+  color: #1C1917 !important;
+}
+.admin-editorial main .bg-blue-600 {
+  background-color: #1C1917 !important;
+  color: #FAF6F0 !important;
+}
+.admin-editorial main .bg-blue-600:hover,
+.admin-editorial main .hover\:bg-blue-700:hover {
+  background-color: #292524 !important;
+}
+.admin-editorial main .bg-blue-500\/10 {
+  background-color: #EFECE6 !important;
+}
+.admin-editorial main input,
+.admin-editorial main textarea,
+.admin-editorial main select {
+  background-color: #FAF6F0 !important;
+  border-color: #D6CFC4 !important;
+  color: #1C1917 !important;
+}
+.admin-editorial main input::placeholder,
+.admin-editorial main textarea::placeholder {
+  color: #78716C !important;
+}
+.admin-editorial main input:focus,
+.admin-editorial main textarea:focus,
+.admin-editorial main select:focus {
+  border-color: #1C1917 !important;
+}
+
+.admin-editorial * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.admin-editorial *::-webkit-scrollbar {
+  display: none;
+}

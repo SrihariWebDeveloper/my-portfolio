@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { isCloudinaryConfigured, uploadFileToCloudinary } from '../config/cloudinary.js';
 import { connectDB } from '../config/db.js';
 import Education from '../models/Education.js';
 import Experience from '../models/Experience.js';
@@ -18,9 +19,22 @@ const __dirname = path.dirname(__filename);
 const frontendAssetsDir = path.resolve(__dirname, '../../../Frontend/src/assets');
 const seedUploadsDir = path.resolve(__dirname, '../../uploads/seed');
 
-const copyAssetIfExists = (filename) => {
+const uploadedCache = new Map();
+
+const copyAssetIfExists = async (filename) => {
+  if (!filename) return '';
+  if (uploadedCache.has(filename)) return uploadedCache.get(filename);
+
   const src = path.join(frontendAssetsDir, filename);
   if (!fs.existsSync(src)) return '';
+
+  if (isCloudinaryConfigured()) {
+    const publicId = path.basename(filename, path.extname(filename));
+    const result = await uploadFileToCloudinary(src, 'my-portfolio/seed', publicId);
+    uploadedCache.set(filename, result.secure_url);
+    return result.secure_url;
+  }
+
   if (!fs.existsSync(seedUploadsDir)) {
     fs.mkdirSync(seedUploadsDir, { recursive: true });
   }
@@ -28,7 +42,9 @@ const copyAssetIfExists = (filename) => {
   if (!fs.existsSync(dest)) {
     fs.copyFileSync(src, dest);
   }
-  return `/uploads/seed/${filename}`;
+  const localUrl = `/uploads/seed/${filename}`;
+  uploadedCache.set(filename, localUrl);
+  return localUrl;
 };
 
 const initialSkills = [
@@ -273,9 +289,16 @@ const seedContent = async () => {
   await connectDB(process.env.MONGODB_URI);
 
   if ((await Profile.countDocuments()) === 0) {
-    const avatarUrl = copyAssetIfExists('user.jpg');
+    const avatarUrl = await copyAssetIfExists('user.jpg');
     await Profile.create({ avatarUrl });
     console.log('Seeded Profile');
+  } else if (isCloudinaryConfigured()) {
+    const profile = await Profile.findOne();
+    if (profile && (!profile.avatarUrl || profile.avatarUrl.startsWith('/uploads/seed/'))) {
+      profile.avatarUrl = await copyAssetIfExists('user.jpg');
+      await profile.save();
+      console.log('Migrated Profile avatar to Cloudinary');
+    }
   }
 
   if ((await SocialLink.countDocuments()) === 0) {
@@ -291,17 +314,26 @@ const seedContent = async () => {
   }
 
   if ((await Education.countDocuments()) === 0) {
-    await Education.insertMany(
-      initialEducation.map((edu) => ({
+    const eduDocs = await Promise.all(
+      initialEducation.map(async (edu) => ({
         name: edu.name,
         degree: edu.degree,
         year: edu.year,
-        imageUrl: copyAssetIfExists(edu.imageFile),
+        imageUrl: await copyAssetIfExists(edu.imageFile),
         order: edu.order,
         isActive: true,
       }))
     );
+    await Education.insertMany(eduDocs);
     console.log(`Seeded ${initialEducation.length} Education entries`);
+  } else if (isCloudinaryConfigured()) {
+    for (const edu of initialEducation) {
+      const existing = await Education.findOne({ name: edu.name, degree: edu.degree });
+      if (existing && (!existing.imageUrl || existing.imageUrl.startsWith('/uploads/seed/'))) {
+        existing.imageUrl = await copyAssetIfExists(edu.imageFile);
+        await existing.save();
+      }
+    }
   }
 
   if ((await Experience.countDocuments()) === 0) {
@@ -310,12 +342,12 @@ const seedContent = async () => {
   }
 
   if ((await Project.countDocuments()) === 0) {
-    await Project.insertMany(
-      initialProjects.map((proj) => ({
+    const projDocs = await Promise.all(
+      initialProjects.map(async (proj) => ({
         title: proj.title,
         description: proj.description,
         tools: proj.tools,
-        imageUrl: proj.imageFile ? copyAssetIfExists(proj.imageFile) : '',
+        imageUrl: proj.imageFile ? await copyAssetIfExists(proj.imageFile) : '',
         website: proj.website,
         github: proj.github,
         featured: proj.featured,
@@ -323,7 +355,18 @@ const seedContent = async () => {
         isPublished: true,
       }))
     );
+    await Project.insertMany(projDocs);
     console.log(`Seeded ${initialProjects.length} Projects`);
+  } else if (isCloudinaryConfigured()) {
+    for (const proj of initialProjects) {
+      if (!proj.imageFile) continue;
+      const existing = await Project.findOne({ title: proj.title });
+      if (existing && (!existing.imageUrl || existing.imageUrl.startsWith('/uploads/seed/'))) {
+        existing.imageUrl = await copyAssetIfExists(proj.imageFile);
+        await existing.save();
+      }
+    }
+    console.log('Migrated existing Project seed images to Cloudinary');
   }
 
   if ((await GitHubConfig.countDocuments()) === 0) {

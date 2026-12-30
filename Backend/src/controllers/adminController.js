@@ -1,3 +1,7 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { isCloudinaryConfigured, uploadBufferToCloudinary } from '../config/cloudinary.js';
 import Blog from '../models/Blog.js';
 import Certification from '../models/Certification.js';
 import ContactMessage from '../models/ContactMessage.js';
@@ -75,14 +79,45 @@ export const getDashboardOverview = async (_req, res, next) => {
   }
 };
 
-export const uploadImage = (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ message: 'No image file uploaded' });
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const uploadsDir = path.resolve(__dirname, '../../uploads');
+
+export const uploadImage = async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: 'No image file uploaded' });
+    }
+
+    if (isCloudinaryConfigured()) {
+      const folder = String(req.query.folder || 'my-portfolio').replace(/[^a-zA-Z0-9/_-]/g, '');
+      const result = await uploadBufferToCloudinary(req.file.buffer, folder || 'my-portfolio');
+      return res.status(201).json({
+        url: result.secure_url,
+        publicId: result.public_id,
+        storage: 'cloudinary',
+      });
+    }
+
+    if (!fs.existsSync(uploadsDir)) {
+      fs.mkdirSync(uploadsDir, { recursive: true });
+    }
+    const ext = path.extname(req.file.originalname || '').toLowerCase() || '.png';
+    const base = path
+      .basename(req.file.originalname || 'image', ext)
+      .replace(/[^a-zA-Z0-9_-]/g, '-')
+      .slice(0, 40);
+    const filename = `${Date.now()}-${base}${ext}`;
+    fs.writeFileSync(path.join(uploadsDir, filename), req.file.buffer);
+
+    res.status(201).json({
+      url: `/uploads/${filename}`,
+      filename,
+      storage: 'local',
+    });
+  } catch (error) {
+    next(error);
   }
-  res.status(201).json({
-    url: `/uploads/${req.file.filename}`,
-    filename: req.file.filename,
-  });
 };
 
 export const getProfileAdmin = async (_req, res, next) => {

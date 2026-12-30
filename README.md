@@ -21,6 +21,7 @@ Edit `Backend/.env` and set:
 - `MONGODB_URI` (local MongoDB or MongoDB Atlas URI)
 - `JWT_SECRET` (long random string)
 - `ADMIN_EMAIL` & `ADMIN_PASSWORD` (for initial admin creation)
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (for persistent Cloudinary image uploads & seeded images)
 - Optional: `GITHUB_TOKEN` (increases GitHub API rate limit) and `TALLY_SIGNING_SECRET`
 
 Initialize the single admin account and migrate existing static content into MongoDB:

@@ -44,7 +44,7 @@ export const loginAdmin = async (req, res, next) => {
     );
 
     const cookieName = process.env.COOKIE_NAME || 'portfolio_admin_token';
-    res.cookie(cookieName, token, getCookieOptions());
+    res.cookie(cookieName, token, getCookieOptions(req));
 
     res.json({
       admin: {
@@ -59,14 +59,10 @@ export const loginAdmin = async (req, res, next) => {
   }
 };
 
-export const logoutAdmin = (_req, res) => {
+export const logoutAdmin = (req, res) => {
   const cookieName = process.env.COOKIE_NAME || 'portfolio_admin_token';
-  res.clearCookie(cookieName, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-    path: '/',
-  });
+  const { maxAge: _maxAge, ...clearOpts } = getCookieOptions(req);
+  res.clearCookie(cookieName, clearOpts);
   res.json({ message: 'Logged out successfully' });
 };
 

@@ -1,12 +1,16 @@
 import jwt from 'jsonwebtoken';
 import Admin from '../models/Admin.js';
 
-export const getCookieOptions = () => {
-  const isProd = process.env.NODE_ENV === 'production';
+export const getCookieOptions = (req) => {
+  const isHttps =
+    process.env.NODE_ENV === 'production' ||
+    Boolean(req?.secure) ||
+    req?.headers?.['x-forwarded-proto'] === 'https';
+
   return {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   };

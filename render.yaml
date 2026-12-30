@@ -37,6 +37,12 @@ services:
     staticPublishPath: dist
     routes:
       - type: rewrite
+        source: /api/*
+        destination: https://my-portfolio-backend-2rfv.onrender.com/api/*
+      - type: rewrite
+        source: /uploads/*
+        destination: https://my-portfolio-backend-2rfv.onrender.com/uploads/*
+      - type: rewrite
         source: /*
         destination: /index.html
     envVars:

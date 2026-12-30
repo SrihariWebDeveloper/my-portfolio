@@ -5,10 +5,10 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/server.js",
-    "start": "node src/server.js",
-    "seed:admin": "node src/scripts/seedAdmin.js",
-    "seed:content": "node src/scripts/seedContent.js",
+    "dev": "node --use-system-ca --watch src/server.js",
+    "start": "node --use-system-ca src/server.js",
+    "seed:admin": "node --use-system-ca src/scripts/seedAdmin.js",
+    "seed:content": "node --use-system-ca src/scripts/seedContent.js",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
